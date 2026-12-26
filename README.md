@@ -6,14 +6,16 @@
 | --- | --- |
 | Mac with Apple silicon (M1 or newer), macOS 12 or later | [RealForge-macOS-AppleSilicon.dmg](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-macOS-AppleSilicon.dmg) |
 | Mac with an Intel processor, macOS 12 or later | [RealForge-macOS-Intel.dmg](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-macOS-Intel.dmg) |
+| Windows 10 or 11, 64-bit (preview) | [RealForge-Windows-Setup.exe](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-Windows-Setup.exe) |
 | Linux on Intel or AMD: Ubuntu 22.04, Debian 12, Fedora 38 or newer | [RealForge-Linux.AppImage](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-Linux.AppImage) |
 | Ubuntu or Debian package | [RealForge-Linux.deb](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-Linux.deb) |
 
-A Windows version is on its way.
+[What's new and known issues](https://github.com/nicholaslasagna/RealForge-releases/releases/latest) · [Download checksums](https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/SHA256SUMS.txt)
 
 ## Install
 
 - **Mac:** open the `.dmg`, drag **RealForge** into **Applications**, then open it from there.
+- **Windows:** the preview installer lacks a Windows publisher signature. Compare its SHA-256 checksum with the published value before running it.
 - **AppImage:** run `chmod +x RealForge-Linux.AppImage`, then open it.
 - **Ubuntu or Debian:** run `sudo apt install ./RealForge-Linux.deb`.
 

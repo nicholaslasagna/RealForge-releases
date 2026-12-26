@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-K4ivIgEoCbC+j0v95cCOdq1pthsQ3oN8+PB6FJJCnao='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-xxkeJWcqwRrYZh4jOAwzLBvoPE8Q3BDxe25hvDcbgHU='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>RealForge: build with AI, stay in charge</title>
   <meta name="description" content="RealForge is a desktop app for coding and chatting with AI. Run models on your own computer or bring your own key. You see every change to your files before it is saved.">
   <meta name="color-scheme" content="light dark">
@@ -241,14 +241,14 @@
             </div>
             <p class="soon">Coming soon</p>
             <div class="files" hidden>
-              <a data-file="RealForge-Windows-Setup.exe" hidden>Installer <small>.exe</small></a>
+              <a data-file="RealForge-Windows-Setup.exe" hidden>Preview installer <small>.exe</small></a>
               <a data-file="RealForge-Windows.msi" hidden>For IT teams <small>.msi</small></a>
             </div>
             <details hidden>
               <summary>How to install</summary>
               <ol>
-                <li>Open the downloaded installer and follow it. It needs no administrator password.</li>
-                <li>Windows may say it doesn’t know the app yet. Compare your file with the <a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/SHA256SUMS.txt">published checksum</a>, and go on only if they match.</li>
+                <li>This preview has no Windows publisher signature. Verify the installer against the <a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/SHA256SUMS.txt">published SHA-256 checksum</a> before opening it.</li>
+                <li>If the checksum matches, open the installer and follow the steps.</li>
                 <li>Open RealForge from the Start menu.</li>
               </ol>
             </details>
@@ -323,7 +323,7 @@
   /** What the big button offers, best first. Safari never says which chip a Mac has, so the line below the button does. */
   const OFFERS = {
     mac: ["Download for Mac", "M1\u00a0or\u00a0newer, macOS\u00a012\u00a0or\u00a0later", ["RealForge-macOS-AppleSilicon.dmg"]],
-    windows: ["Download for Windows", "Windows 10 or 11", ["RealForge-Windows-Setup.exe"]],
+    windows: ["Download for Windows", "Windows 10 or 11 (preview)", ["RealForge-Windows-Setup.exe"]],
     linux: ["Download for Linux", "Ubuntu 22.04 or newer", ["RealForge-Linux.AppImage"]]
   };
 
