@@ -1,5 +1,7 @@
 # RealForge downloads
 
+[RealForge 0.17.3](https://github.com/nicholaslasagna/RealForge-releases/releases/tag/v0.17.3) keeps drafts and queued messages with their chats, adds project test controls, and protects local files during Git operations. We recommend updating before your next Coding session.
+
 **[Open the download page](https://nicholaslasagna.com/RealForge-releases/)**, or pick your file:
 
 | Computer | File |
