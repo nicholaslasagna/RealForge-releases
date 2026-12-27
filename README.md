@@ -1,6 +1,6 @@
 # RealForge downloads
 
-[RealForge 0.17.3](https://github.com/nicholaslasagna/RealForge-releases/releases/tag/v0.17.3) keeps drafts and queued messages with their chats, adds project test controls, and protects local files during Git operations. We recommend updating before your next Coding session.
+[RealForge 0.18.0](https://github.com/nicholaslasagna/RealForge-releases/releases/tag/v0.18.0) adds three Coding permission modes and shows usage limits when your provider shares them. To try optional prompt suggestions, open Settings → AI models → Predictive text and choose a model.
 
 **[Open the download page](https://nicholaslasagna.com/RealForge-releases/)**, or pick your file:
 
