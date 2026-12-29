@@ -1,6 +1,6 @@
 # RealForge downloads
 
-[RealForge 0.18.0](https://github.com/nicholaslasagna/RealForge-releases/releases/tag/v0.18.0) adds three Coding permission modes and shows usage limits when your provider shares them. To try optional prompt suggestions, open Settings → AI models → Predictive text and choose a model.
+[RealForge 0.18.1](https://github.com/nicholaslasagna/RealForge-releases/releases/tag/v0.18.1) lets you choose a model for a project improvement session. In Coding, select **Improve this project**, choose a check, and review the results before and after each change.
 
 **[Open the download page](https://nicholaslasagna.com/RealForge-releases/)**, or pick your file:
 
@@ -25,4 +25,4 @@ Updates arrive inside the app: an **Update** button appears and nothing is downl
 
 The Mac app is signed with a Developer ID and notarized by Apple. `SHA256SUMS.txt` on each release lets you verify any download.
 
-This repository only publishes releases. The app's source code is private.
+RealForge checks for updates automatically. When the **Update** button appears, select it to download, install, and restart. Your chats and settings stay on your computer.
