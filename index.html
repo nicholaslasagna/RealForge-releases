@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-xxkeJWcqwRrYZh4jOAwzLBvoPE8Q3BDxe25hvDcbgHU='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-STHfKK1FtAXysivg1+N5vCxRBNWqXaLXYGkU8iWky2Y='; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>RealForge: build with AI, stay in charge</title>
   <meta name="description" content="Code and chat with AI on your desktop. Run a local model or connect a cloud provider. Choose when RealForge should ask before editing your files.">
   <meta name="color-scheme" content="light dark">
@@ -221,11 +221,12 @@
               <h3>Mac <span class="yours" hidden>Your computer</span></h3>
               <p>macOS 12 or later</p>
             </div>
-            <div class="files">
-              <a data-file="RealForge-macOS-AppleSilicon.dmg" href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-macOS-AppleSilicon.dmg">Apple silicon <small>M1 or newer</small></a>
+            <p class="soon"><a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest">See the latest release</a></p>
+            <div class="files" hidden>
+              <a data-file="RealForge-macOS-AppleSilicon.dmg" hidden>Apple silicon <small>M1 or newer</small></a>
               <a data-file="RealForge-macOS-Intel.dmg" hidden>Intel</a>
             </div>
-            <details>
+            <details hidden>
               <summary>How to install</summary>
               <ol>
                 <li>Open the downloaded file and drag RealForge into Applications.</li>
@@ -237,9 +238,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M12 16.5V20"/><path d="M8 20h8"/></svg>
             <div>
               <h3>Windows <span class="yours" hidden>Your computer</span></h3>
-              <p>Windows 10 or 11, 64-bit</p>
+              <p>Windows 10 or 11, 64-bit. Unsigned preview; installation and launch are not yet verified.</p>
             </div>
-            <p class="soon">Coming soon</p>
+            <p class="soon"><a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest">See the latest release</a></p>
             <div class="files" hidden>
               <a data-file="RealForge-Windows-Setup.exe" hidden>Preview installer <small>.exe</small></a>
               <a data-file="RealForge-Windows.msi" hidden>For IT teams <small>.msi</small></a>
@@ -247,7 +248,7 @@
             <details hidden>
               <summary>How to install</summary>
               <ol>
-                <li>This preview has no Windows publisher signature. Verify the installer against the <a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/SHA256SUMS.txt">published SHA-256 checksum</a> before opening it.</li>
+                <li>This preview has no Windows publisher signature. Verify the installer against the <a data-checksum href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest">published SHA-256 checksum</a> before opening it.</li>
                 <li>If the checksum matches, open the installer and follow the steps.</li>
                 <li>Open RealForge from the Start menu.</li>
               </ol>
@@ -259,7 +260,7 @@
               <h3>Linux <span class="yours" hidden>Your computer</span></h3>
               <p>Ubuntu 22.04, Debian 12, Fedora 38 or newer, Intel or AMD</p>
             </div>
-            <p class="soon">Coming soon</p>
+            <p class="soon"><a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest">See the latest release</a></p>
             <div class="files" hidden>
               <a data-file="RealForge-Linux.AppImage" hidden>AppImage <small>any system</small></a>
               <a data-file="RealForge-Linux.deb" hidden>Ubuntu, Debian <small>.deb</small></a>
@@ -284,7 +285,7 @@
         </ul>
         <div class="facts">
           <div><h3>Checked by Apple</h3><p>The Mac app is signed and notarized, so macOS knows who made it.</p></div>
-          <div><h3>Easy to verify</h3><p>Each installer has a <a href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/SHA256SUMS.txt">SHA-256 checksum</a>, published with the release.</p></div>
+          <div><h3>Easy to verify</h3><p>Check the installer against the <a data-checksum href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest">SHA-256 information in its release</a> before opening it.</p></div>
           <div><h3>Updates are yours to start</h3><p>RealForge checks for updates automatically. Select Update to install the new version and restart. Your chats and settings stay.</p></div>
         </div>
       </section>
@@ -327,33 +328,49 @@
     linux: ["Download for Linux", "Ubuntu 22.04 or newer", ["RealForge-Linux.AppImage"]]
   };
 
-  /** Only files the newest release really has are offered. `files` maps their names to sizes in bytes. */
-  function show(files, version) {
+  /** Pin all direct downloads and their checksum to the same validated release snapshot. */
+  function show(files, tag) {
+    const releasePage = tag ? `https://github.com/${REPO}/releases/tag/${encodeURIComponent(tag)}` : LATEST;
+    const download = (name) => `https://github.com/${REPO}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(name)}`;
+    const version = tag ? tag.replace(/^v/, "") : "";
+    const hasChecksum = Boolean(tag && files.has("SHA256SUMS.txt"));
+    for (const link of document.querySelectorAll("[data-checksum]")) {
+      link.href = hasChecksum ? download("SHA256SUMS.txt") : releasePage;
+    }
     for (const item of document.querySelectorAll(".platform")) {
       for (const link of item.querySelectorAll("[data-file]")) {
-        link.hidden = !files.has(link.dataset.file);
-        if (!link.hidden) link.href = `${LATEST}/download/${link.dataset.file}`;
+        link.hidden = !(tag && files.has(link.dataset.file) && (item.dataset.os !== "windows" || hasChecksum));
+        if (link.hidden) link.removeAttribute("href");
+        else link.href = download(link.dataset.file);
       }
       const ready = Boolean(item.querySelector(".files a[href]:not([hidden])"));
       item.querySelector(".files").hidden = !ready;
       const soon = item.querySelector(".soon");
-      if (soon) soon.hidden = ready;
+      if (soon) {
+        soon.hidden = ready;
+        const fallback = soon.querySelector("a");
+        if (fallback) {
+          fallback.href = releasePage;
+          fallback.textContent = tag ? "See release details" : "See the latest release";
+        }
+      }
       const steps = item.querySelector("details");
       if (steps) steps.hidden = !ready;
     }
     const [label, needs, names] = OFFERS[os] || [];
-    const name = names && names.find((candidate) => files.has(candidate));
+    const name = tag && (os !== "windows" || hasChecksum) && names && names.find((candidate) => files.has(candidate));
     const facts = [version ? `Version ${version}` : "Free to download"];
-    if (names && !name && version) facts.splice(0, 1, `The ${label.replace("Download for ", "")} version is coming soon`);
-    $("primary").href = name ? `${LATEST}/download/${name}` : "#downloads";
-    $("primary-label").textContent = name ? label : "See all downloads";
+    if (names && !name && version) facts.push("See release details for available installers");
+    const direct = Boolean(name && os !== "windows");
+    $("primary").href = direct ? download(name) : "#downloads";
+    $("primary-label").textContent = name && os === "windows" ? "See Windows preview" : direct ? label : "See all downloads";
     if (name) {
       facts[0] += ` for ${needs}`;
       if (files.get(name)) facts.push(`${Math.round(files.get(name) / 1e6)}\u00a0MB`);
     } else if (os === "ios" || os === "android") {
       facts.splice(0, 1, "Open this page on your computer to download RealForge");
     }
-    $("other").hidden = !name;
+    $("other").hidden = !direct;
     $("release-meta").textContent = facts.join("\u00a0·\u00a0");
   }
 
@@ -362,33 +379,40 @@
   if (yours) yours.hidden = false;
   $("year").textContent = String(new Date().getFullYear());
 
-  let known = new Map([["RealForge-macOS-AppleSilicon.dmg", 0]]);
-  let version = "";
-  show(known, version);
+  let known = new Map();
+  let tag = "";
+  show(known, tag);
 
   if (os === "mac" && data && data.getHighEntropyValues) {
     data.getHighEntropyValues(["architecture"]).then((values) => {
       if (values.architecture !== "x86") return;
       OFFERS.mac = ["Download for Intel Mac", "macOS 12 or later", ["RealForge-macOS-Intel.dmg"]];
-      show(known, version);
+      show(known, tag);
     }, () => {});
   }
 
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
     .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
     .then((release) => {
-      known = new Map(release.assets.map((asset) => [asset.name, asset.size]));
-      version = release.tag_name.replace(/^v/, "");
-      show(known, version);
+      if (!release || typeof release.tag_name !== "string" || !/^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(release.tag_name) || release.tag_name.length > 80 || !Array.isArray(release.assets)) {
+        throw new Error("Invalid release metadata");
+      }
+      const assets = new Map();
+      for (const asset of release.assets) {
+        if (!asset || typeof asset.name !== "string" || !Number.isSafeInteger(asset.size) || asset.size < 0 || assets.has(asset.name)) {
+          throw new Error("Invalid release asset metadata");
+        }
+        assets.set(asset.name, asset.size);
+      }
+      known = assets;
+      tag = release.tag_name;
+      show(known, tag);
     })
     .catch(() => {
-      // Not knowing isn't the same as "coming soon", so point at the list itself.
-      for (const soon of document.querySelectorAll(".soon:not(#ios-soon)")) {
-        const link = document.createElement("a");
-        link.href = LATEST;
-        link.textContent = "See the latest release";
-        soon.replaceChildren(link);
-      }
+      // Native release links remain available when metadata is unavailable.
+      known = new Map();
+      tag = "";
+      show(known, tag);
     });
 })();
 </script>
